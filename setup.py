@@ -8,7 +8,7 @@ setup(
 	author="Vince Fleming",
 	author_email="vince@weka.io",
 	url="http://github.com/weka/wekatui/",
-	packages=['wekatui'],
+	packages=['wekatui', 'wekatui.compatibility_code'],
 	license='New BSD License',
 	classifiers= [
 	    'Development Status :: 5 - Production/Stable',
