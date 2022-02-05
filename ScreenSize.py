@@ -1,11 +1,11 @@
 #!/usr/bin/env python
-import npyscreen
+import wekatui
 import curses
 
-class TestApp(npyscreen.NPSApp):
+class TestApp(wekatui.NPSApp):
 	def main(self):
-		self.F = npyscreen.Form(name = "Welcome to Npyscreen")
-		self.t = self.F.add(npyscreen.TitleText, name = "Text:")
+		self.F = wekatui.Form(name ="Welcome to Npyscreen")
+		self.t = self.F.add(wekatui.TitleText, name ="Text:")
 		while 1:
 			self.update_values()
 			curses.flash()

@@ -1,13 +1,13 @@
 #!/bin/env python
-import npyscreen
+import wekatui
 
-class MainFm(npyscreen.Form):
+class MainFm(wekatui.Form):
     def create(self):
-        self.mb = self.add(npyscreen.MonthBox,
-                    use_datetime = True)
+        self.mb = self.add(wekatui.MonthBox,
+                           use_datetime = True)
 
 
-class TestApp(npyscreen.NPSAppManaged):
+class TestApp(wekatui.NPSAppManaged):
     def onStart(self):
         self.addForm("MAIN", MainFm)
 

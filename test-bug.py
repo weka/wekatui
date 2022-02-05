@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 # filename: npsapp.py
 
-from npyscreen import NPSApp
-from npyscreen import Form
+from wekatui import NPSApp
+from wekatui import Form
 
 class App(NPSApp):
    def main(self):

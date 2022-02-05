@@ -1,13 +1,13 @@
 #!/usr/bin/env python
 RETURN = []
-import npyscreen
-class TestApp(npyscreen.NPSApp):
+import wekatui
+class TestApp(wekatui.NPSApp):
     def main(self):
-        F = npyscreen.Form(name = "Testing Tree class",)
-        #wgtree = F.add(npyscreen.MLTree)
-        wgtree = F.add(npyscreen.MLTreeMultiSelect)
+        F = wekatui.Form(name ="Testing Tree class", )
+        #wgtree = F.add(wekatui.MLTree)
+        wgtree = F.add(wekatui.MLTreeMultiSelect)
 
-        treedata = npyscreen.TreeData(content='Root', selectable=True, ignore_root=False)
+        treedata = wekatui.TreeData(content='Root', selectable=True, ignore_root=False)
         c1 = treedata.new_child(content='Child 1', selectable=True, selected=True)
         c2 = treedata.new_child(content='Child 2', selectable=True)
         g1 = c1.new_child(content='Grand-child 1', selectable=True)

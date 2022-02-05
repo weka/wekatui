@@ -1,23 +1,23 @@
 #!/usr/bin/env python
 # encoding: utf-8
-import npyscreen
-#npyscreen.disableColor()
+import wekatui
+#wekatui.disableColor()
 
 
-class TestApp(npyscreen.NPSApp):
+class TestApp(wekatui.NPSApp):
     def main(self):
-        F  = npyscreen.Form(name = "Welcome to Npyscreen",)
+        F  = wekatui.Form(name ="Welcome to Npyscreen", )
         
-        classification = F.add(npyscreen.MultiLineEditableBoxed,
-                        max_height=4,
-                        name='Classification:',
-                        #footer="Press i or o to insert values", 
-                        slow_scroll=True)
+        classification = F.add(wekatui.MultiLineEditableBoxed,
+                               max_height=4,
+                               name='Classification:',
+                               #footer="Press i or o to insert values",
+                               slow_scroll=True)
         
         #F.nextrely += 1
         
         
-        subject = F.add(npyscreen.MultiLineEditableBoxed,
+        subject = F.add(wekatui.MultiLineEditableBoxed,
                         max_height=4,
                         name='Subject:',
                         #footer="Press i or o to insert values", 
@@ -25,23 +25,23 @@ class TestApp(npyscreen.NPSApp):
         
         #F.nextrely += 1
         
-        to = F.add(npyscreen.MultiLineEditableBoxed,
-                        max_height=6,
-                        name='To:',
-                        #footer="Press i or o to insert values",
-                        scroll_exit=True)
+        to = F.add(wekatui.MultiLineEditableBoxed,
+                   max_height=6,
+                   name='To:',
+                   #footer="Press i or o to insert values",
+                   scroll_exit=True)
                         
-        cc = F.add(npyscreen.MultiLineEditableBoxed,
-                        max_height=6,
-                        name='CC:',
-                        #footer="Press i or o to insert values", 
-                        scroll_exit=True)
+        cc = F.add(wekatui.MultiLineEditableBoxed,
+                   max_height=6,
+                   name='CC:',
+                   #footer="Press i or o to insert values",
+                   scroll_exit=True)
         
-        bcc = F.add(npyscreen.MultiLineEditableBoxed,
-                        max_height=6,
-                        name='BCC:',
-                        #footer="Press i or o to insert values", 
-                        slow_scroll=True)
+        bcc = F.add(wekatui.MultiLineEditableBoxed,
+                    max_height=6,
+                    name='BCC:',
+                    #footer="Press i or o to insert values",
+                    slow_scroll=True)
         
         
         

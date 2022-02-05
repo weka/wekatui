@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-import npyscreen
+import wekatui
 
-class EditorFormExample(npyscreen.FormMutt):
-    MAIN_WIDGET_CLASS = npyscreen.MultiLineEdit
+class EditorFormExample(wekatui.FormMutt):
+    MAIN_WIDGET_CLASS = wekatui.MultiLineEdit
 
-class TestApp(npyscreen.NPSApp):
+class TestApp(wekatui.NPSApp):
     def main(self):
         F = EditorFormExample()
         F.wStatus1.value = "Status Line "

@@ -1,31 +1,31 @@
 #!/usr/bin/env python
-import npyscreen
-#npyscreen.disableColor()
-class ActionFormExample(npyscreen.ActionForm):
+import wekatui
+#wekatui.disableColor()
+class ActionFormExample(wekatui.ActionForm):
 	initialWidgets = [
-		(npyscreen.TitleText,      {'w_id': 'TextLine', 'name': "Text:"}),
-		(npyscreen.TitleFilename,  {'name' : "Filename:"}),
-		(npyscreen.TitleFilename,  {'name' : "Filename:"}),
-		(npyscreen.TitleDateCombo, {'name' : "Date:"}),
-		(npyscreen.TitleSlider,    {'out_of': 12, 'name' : "Slider"}),
-		(npyscreen.MultiLineEdit,  {'value' : """try typing here!\nMutiline text, press ^R to reformat.\n""", 'max_height': 5,})
+		(wekatui.TitleText, {'w_id': 'TextLine', 'name': "Text:"}),
+		(wekatui.TitleFilename, {'name' : "Filename:"}),
+		(wekatui.TitleFilename, {'name' : "Filename:"}),
+		(wekatui.TitleDateCombo, {'name' : "Date:"}),
+		(wekatui.TitleSlider, {'out_of': 12, 'name' : "Slider"}),
+		(wekatui.MultiLineEdit, {'value' : """try typing here!\nMutiline text, press ^R to reformat.\n""", 'max_height': 5, })
 	]
 
-class TestApp(npyscreen.NPSApp):
+class TestApp(wekatui.NPSApp):
 	def main(self):
 		# These lines create the form and populate it with widgets.
 		# A fairly complex screen in only 8 or so lines of code - a line for each control.
 		F = ActionFormExample(name = "Welcome to Npyscreen",)
-	   #t = F.add(npyscreen.TitleText, name = "Text:", )
-	   #fn = F.add(npyscreen.TitleFilename, name = "Filename:")
-	   #dt = F.add(npyscreen.TitleDateCombo, name = "Date:")
-	   #s = F.add(npyscreen.TitleSlider, out_of=12, name = "Slider")
-	   #ml= F.add(npyscreen.MultiLineEdit, 
+	   #t = F.add(wekatui.TitleText, name = "Text:", )
+	   #fn = F.add(wekatui.TitleFilename, name = "Filename:")
+	   #dt = F.add(wekatui.TitleDateCombo, name = "Date:")
+	   #s = F.add(wekatui.TitleSlider, out_of=12, name = "Slider")
+	   #ml= F.add(wekatui.MultiLineEdit,
 	   #	value = """try typing here!\nMutiline text, press ^R to reformat.\n""", 
 	   #	max_height=5, rely=9)
-	   #ms= F.add(npyscreen.TitleSelectOne, max_height=4, value = [1,], name="Pick One", 
+	   #ms= F.add(wekatui.TitleSelectOne, max_height=4, value = [1,], name="Pick One",
 	   #		values = ["Option1","Option2","Option3"], scroll_exit=True)
-	   #ms2= F.add(npyscreen.TitleMultiSelect, max_height=4, value = [1,], name="Pick Several", 
+	   #ms2= F.add(wekatui.TitleMultiSelect, max_height=4, value = [1,], name="Pick Several",
 	   #		values = ["Option1","Option2","Option3"], scroll_exit=True)
 	   #
 		# This lets the user play with the Form.

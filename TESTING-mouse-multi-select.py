@@ -1,9 +1,9 @@
-import npyscreen
+import wekatui
 
 
-class TestForm(npyscreen.ActionFormV2):
+class TestForm(wekatui.ActionFormV2):
     def create(self):
-        self.testfield = self.add_widget(npyscreen.TitleMultiSelect,
+        self.testfield = self.add_widget(wekatui.TitleMultiSelect,
                                          name="test label",
                                          max_height=15,
                                          rely=2,
@@ -11,7 +11,7 @@ class TestForm(npyscreen.ActionFormV2):
                                          values=["value1", "value2", "value3"])
 
 
-class testapp(npyscreen.NPSAppManaged):
+class testapp(wekatui.NPSAppManaged):
     # def __init__(self):
     #    super().__init__()
 

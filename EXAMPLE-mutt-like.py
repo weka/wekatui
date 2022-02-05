@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-import npyscreen
+import wekatui
 
-class TestApp(npyscreen.NPSApp):
+class TestApp(wekatui.NPSApp):
     def main(self):
-        F = npyscreen.FormMutt()
+        F = wekatui.FormMutt()
         F.add
         F.wStatus1.value = "Status Line "
         F.wStatus2.value = "Second Status Line "

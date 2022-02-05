@@ -7,32 +7,32 @@
 
 
 
-import npyscreen
-class TestApp(npyscreen.NPSApp):
+import wekatui
+class TestApp(wekatui.NPSApp):
     def main(self):
-        Options = npyscreen.OptionList()
+        Options = wekatui.OptionList()
         
         # just for convenience so we don't have to keep writing Options.options
         options = Options.options
         
-        options.append(npyscreen.OptionFreeText('FreeText', value='', documentation="This is some documentation."))
-        options.append(npyscreen.OptionMultiChoice('Multichoice', choices=['Choice 1', 'Choice 2', 'Choice 3']))
-        options.append(npyscreen.OptionFilename('Filename', ))
-        options.append(npyscreen.OptionDate('Date', ))
-        options.append(npyscreen.OptionMultiFreeText('Multiline Text', value=''))
-        options.append(npyscreen.OptionMultiFreeList('Multiline List'))
+        options.append(wekatui.OptionFreeText('FreeText', value='', documentation="This is some documentation."))
+        options.append(wekatui.OptionMultiChoice('Multichoice', choices=['Choice 1', 'Choice 2', 'Choice 3']))
+        options.append(wekatui.OptionFilename('Filename', ))
+        options.append(wekatui.OptionDate('Date', ))
+        options.append(wekatui.OptionMultiFreeText('Multiline Text', value=''))
+        options.append(wekatui.OptionMultiFreeList('Multiline List'))
         
         try:
             Options.reload_from_file('/tmp/test')
         except FileNotFoundError:
             pass        
         
-        F  = npyscreen.Form(name = "Welcome to Npyscreen",)
+        F  = wekatui.Form(name ="Welcome to Npyscreen", )
 
-        ms = F.add(npyscreen.OptionListDisplay, name="Option List", 
-                values = options, 
-                scroll_exit=True,
-                max_height=None)
+        ms = F.add(wekatui.OptionListDisplay, name="Option List",
+                   values = options,
+                   scroll_exit=True,
+                   max_height=None)
         
         F.edit()
         

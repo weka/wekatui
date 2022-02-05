@@ -3,22 +3,22 @@
 
 import sys
 import os
-import npyscreen
+import wekatui
 
 import inspect
-import npyscreen
-from npyscreen.widget import Widget
+import wekatui
+from wekatui.widget import Widget
 
 def main(*args):
-    members = inspect.getmembers(npyscreen)
+    members = inspect.getmembers(wekatui)
     for m in members:
         name, cl = m
-        if isinstance(m, npyscreen.Form):
+        if isinstance(m, wekatui.Form):
             print "True"
         
 
 
 if __name__ == '__main__':
     main()
-    #npyscreen.wrapper(main)
+    #wekatui.wrapper(main)
 

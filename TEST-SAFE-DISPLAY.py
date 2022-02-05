@@ -1,25 +1,25 @@
 # coding=utf-8
-import npyscreen
-npyscreen.npysGlobalOptions.ASCII_ONLY = False
+import wekatui
+wekatui.npysGlobalOptions.ASCII_ONLY = False
 
-class TestApp(npyscreen.NPSAppManaged):
+class TestApp(wekatui.NPSAppManaged):
     
-    #__TEXT_WIDGET = npyscreen.TitleText
-    __TEXT_WIDGET = npyscreen.TextfieldUnicode
+    #__TEXT_WIDGET = wekatui.TitleText
+    __TEXT_WIDGET = wekatui.TextfieldUnicode
     
     def main(self):
         # These lines create the form and populate it with widgets.
         # A fairly complex screen in only 8 or so lines of code - a line for each control.
-        npyscreen.setTheme(npyscreen.Themes.ColorfulTheme)
-        F = npyscreen.ActionFormWithMenus(name = "Welcome to Npyscreen",)
+        wekatui.setTheme(wekatui.Themes.ColorfulTheme)
+        F = wekatui.ActionFormWithMenus(name ="Welcome to Npyscreen", )
         t1 = F.add(self.__class__.__TEXT_WIDGET, name = "Text:", )
         t2 = F.add(self.__class__.__TEXT_WIDGET, name = "Text:", )
         t3 = F.add(self.__class__.__TEXT_WIDGET, name = "Text:", )
         t4 = F.add(self.__class__.__TEXT_WIDGET, name = "Text:", )
         
-        m1 = F.add(npyscreen.MultiLine, name = "Mutliline", scroll_exit=True, max_height=5)
+        m1 = F.add(wekatui.MultiLine, name ="Mutliline", scroll_exit=True, max_height=5)
         
-        me = F.add(npyscreen.MultiLineEdit, name="Testing", autowrap=False)
+        me = F.add(wekatui.MultiLineEdit, name="Testing", autowrap=False)
         
         
         t1.value = u"This is a \n test"

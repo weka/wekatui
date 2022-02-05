@@ -4,9 +4,9 @@
 import cProfile
 import pstats
 
-from npyscreen import NPSApp
-from npyscreen import Form
-from npyscreen import TextTokens, TitleTextTokens
+from wekatui import NPSApp
+from wekatui import Form
+from wekatui import TextTokens, TitleTextTokens
 
 class TextBoxForm(Form):
     def create(self):

@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-import npyscreen
+import wekatui
 
-class EditorFormExample(npyscreen.FormMutt):
-    MAIN_WIDGET_CLASS = npyscreen.BufferPager
+class EditorFormExample(wekatui.FormMutt):
+    MAIN_WIDGET_CLASS = wekatui.BufferPager
 
-class TestApp(npyscreen.NPSApp):
+class TestApp(wekatui.NPSApp):
     def main(self):
         F = EditorFormExample()
         F.wStatus1.value = "Status Line "

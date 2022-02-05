@@ -1,11 +1,11 @@
 #!/usr/bin/python
-import npyscreen
+import wekatui
 import curses
 import curses.ascii
 
 def mainloop(scr):
-    S = npyscreen.Form()
-    display=S.add_widget(npyscreen.TitleText, name="Key name:")
+    S = wekatui.Form()
+    display=S.add_widget(wekatui.TitleText, name="Key name:")
     S.display()
     while 1:
         S.curses_pad.keypad(1)

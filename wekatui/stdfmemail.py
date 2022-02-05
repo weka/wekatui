@@ -1,11 +1,11 @@
 import curses
 import weakref
-import npyscreen
+import wekatui
 import email
 import mimetypes
 import os.path
 
-class EmailTreeLine(npyscreen.TreeLine):
+class EmailTreeLine(wekatui.TreeLine):
     def display_value(self, vl):
         return vl
         if vl:
@@ -13,7 +13,7 @@ class EmailTreeLine(npyscreen.TreeLine):
         else:
             return ""
     
-class EmailTree(npyscreen.MultiLineTreeNew):
+class EmailTree(wekatui.MultiLineTreeNew):
     _contained_widgets = EmailTreeLine
     def display_value(self, vl):
         return vl.getContent().get_content_type()
@@ -33,7 +33,7 @@ class EmailTree(npyscreen.MultiLineTreeNew):
             value = [self.values[self.cursor_line],]
         self.parent.when_select_part(value)
         self.editing = False
-        self.how_exited=npyscreen.wgwidget.EXITED_UP
+        self.how_exited=wekatui.wgwidget.EXITED_UP
         self.hidden  = True
         
     def h_select_exit(self, ch):
@@ -47,10 +47,10 @@ class EmailTree(npyscreen.MultiLineTreeNew):
         
     def h_save_message_part(self, ch):
         self.parent.saveMessagePart()
-        npyscreen.notify_wait("Message part saved to your downloads folder: \n %s" % self.parent.DOWNLOAD_DIR)        
+        wekatui.notify_wait("Message part saved to your downloads folder: \n %s" % self.parent.DOWNLOAD_DIR)
 
 
-class EmailPager(npyscreen.Pager):
+class EmailPager(wekatui.Pager):
     def set_up_handlers(self):
         super(EmailPager, self).set_up_handlers()
         self.handlers.update({
@@ -68,10 +68,10 @@ class EmailPager(npyscreen.Pager):
     
     def h_save_message_part(self, ch):
         self.parent.saveMessagePart()
-        npyscreen.notify_wait("Message part saved to your downloads folder: \n %s" % self.parent.DOWNLOAD_DIR)
+        wekatui.notify_wait("Message part saved to your downloads folder: \n %s" % self.parent.DOWNLOAD_DIR)
 
 
-class EmailViewFm(npyscreen.SplitFormWithMenus):
+class EmailViewFm(wekatui.SplitFormWithMenus):
     BLANK_COLUMNS_RIGHT= 1
     SHORT_HEADER_LIST = ('from', 'to', 'cc', 'bcc' 'date', 'subject', 'reply-to')
     DOWNLOAD_DIR = os.path.expanduser("~/Downloads")
@@ -121,12 +121,12 @@ class EmailViewFm(npyscreen.SplitFormWithMenus):
             ('View Message Source',             self.viewMessageSource),
         ])
         self.nextrely = 1
-        self.wSubject = self.add(npyscreen.TitleText, begin_entry_at=10, editable=False, 
-                                        use_two_lines=False, name = "Subject:")
-        self.wFrom    = self.add(npyscreen.TitleText, begin_entry_at=10, 
-                                        editable=False, name = "From:", ) #max_width=-8)
-        self.wDate    = self.add(npyscreen.TitleText, begin_entry_at=10, 
-                                        editable=False, name = "Date:")
+        self.wSubject = self.add(wekatui.TitleText, begin_entry_at=10, editable=False,
+                                 use_two_lines=False, name = "Subject:")
+        self.wFrom    = self.add(wekatui.TitleText, begin_entry_at=10,
+                                 editable=False, name = "From:", ) #max_width=-8)
+        self.wDate    = self.add(wekatui.TitleText, begin_entry_at=10,
+                                 editable=False, name = "Date:")
         
         self.draw_line_at   = self.nextrely
         self.nextrely      += 1
@@ -135,16 +135,16 @@ class EmailViewFm(npyscreen.SplitFormWithMenus):
         self.nextrely       = _body_rely
         self.wMessageTree   = self.add(EmailTree, max_height=-1, scroll_exit=True, hidden=False)
         self.nextrely      += 1
-        self.wStatusLine    = self.add(npyscreen.FixedText, 
-            editable=False, 
-            use_max_space=True, 
-            color='STANDOUT', 
-            value="Status Line-Status Line-Status Line-Status Line-Status Line-Status Line-Status Line-")
+        self.wStatusLine    = self.add(wekatui.FixedText,
+                                       editable=False,
+                                       use_max_space=True,
+                                       color='STANDOUT',
+                                       value="Status Line-Status Line-Status Line-Status Line-Status Line-Status Line-Status Line-")
     
     
     def _parse_email_tree(self, this_email):
         "Create an NPSTree representation of the email."
-        self._this_email_tree = npyscreen.NPSTreeData(content=this_email, ignoreRoot=False)
+        self._this_email_tree = wekatui.NPSTreeData(content=this_email, ignoreRoot=False)
         if this_email.is_multipart():
             for part in this_email.get_payload():
                 self._tree_add_children(self._this_email_tree, part)
@@ -182,7 +182,7 @@ class EmailViewFm(npyscreen.SplitFormWithMenus):
             if these_headers:
                 for h in these_headers:
                     s_header_list.append(str(headers).capitalize() + ": " + h.strip())
-        npyscreen.notify_confirm(s_header_list, wide=True, wrap=False)
+        wekatui.notify_confirm(s_header_list, wide=True, wrap=False)
         
     def saveMessagePart(self, vl=None):
         if vl == None:
@@ -224,7 +224,7 @@ class EmailViewFm(npyscreen.SplitFormWithMenus):
             if these_headers:
                 for h in these_headers:
                     s_header_list.append(str(headers).capitalize() + ": " + h.strip())
-        npyscreen.notify_confirm(s_header_list, wide=True, wrap=True)
+        wekatui.notify_confirm(s_header_list, wide=True, wrap=True)
             
     
     def viewMessageTree(self,):
@@ -232,4 +232,4 @@ class EmailViewFm(npyscreen.SplitFormWithMenus):
         self.wEmailBody.hidden = True
     
     def viewMessageSource(self,):
-        npyscreen.notify_confirm(self.this_email.as_string(), wide=True)
+        wekatui.notify_confirm(self.this_email.as_string(), wide=True)

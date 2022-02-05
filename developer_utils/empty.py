@@ -1,12 +1,12 @@
-import npyscreen
+import wekatui
 
-class MyTestApp(npyscreen.NPSAppManaged):
+class MyTestApp(wekatui.NPSAppManaged):
     def onStart(self):
         self.registerForm("MAIN", MainForm())
 
-class MainForm(npyscreen.Form):
+class MainForm(wekatui.Form):
     def create(self):
-        self.add(npyscreen.Textfield, color='CRITICAL', value='Testing Testing')
+        self.add(wekatui.Textfield, color='CRITICAL', value='Testing Testing')
         self.color = "CRITICAL"
         pass
 
