@@ -81,7 +81,7 @@ class FormDefaultEditLoop(object):
 
         while self.editing:
             if not self.ALL_SHOWN: self.on_screen()
-            self.while_editing(weakref.proxy(self._widgets_by_id[self.editw]))
+            self.while_editing(self._widgets_by_id[self.editw])
             if not self.editing:
                 break
             self._widgets_by_id[self.editw].edit()

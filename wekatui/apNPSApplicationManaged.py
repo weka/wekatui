@@ -3,9 +3,10 @@
 """
 NPSAppManaged.py
 """
-from . import apNPSApplication
-from . import fmForm
 import weakref
+
+from . import apNPSApplication
+
 
 class NPSAppManaged(apNPSApplication.NPSApp):
     """This class is intended to make it easier to program applications with many screens:
@@ -40,38 +41,38 @@ class NPSAppManaged(apNPSApplication.NPSApp):
     STARTING_FORM = "MAIN"
 
     def __init__(self):
-        super(NPSAppManaged, self).__init__()    
+        super(NPSAppManaged, self).__init__()
         self._FORM_VISIT_LIST = []
         self.NEXT_ACTIVE_FORM = self.__class__.STARTING_FORM
         self._LAST_NEXT_ACTIVE_FORM = None
         self._Forms = {}
-    
+
     def addFormClass(self, f_id, FormClass, *args, **keywords):
         self._Forms[f_id] = [FormClass, args, keywords]
-    
+
     def addForm(self, f_id, FormClass, *args, **keywords):
         """Create a form of the given class. f_id should be a string which will uniquely identify the form. *args will be passed to the Form constructor.
         Forms created in this way are handled entirely by the NPSAppManaged class."""
-        fm = FormClass( parentApp=self, *args, **keywords)
+        fm = FormClass(parentApp=self, *args, **keywords)
         self.registerForm(f_id, fm)
         return weakref.proxy(fm)
-        
+
     def registerForm(self, f_id, fm):
         """f_id should be a string which should uniquely identify the form.  fm should be a Form."""
         fm.parentApp = weakref.proxy(self)
         self._Forms[f_id] = fm
-        
+
     def removeForm(self, f_id):
         del self._Forms[f_id].parentApp
         del self._Forms[f_id]
-    
+
     def getForm(self, name):
         f = self._Forms[name]
         try:
             return weakref.proxy(f)
         except:
             return f
-    
+
     def setNextForm(self, fmid):
         """Set the form that will be selected when the current one exits."""
         self.NEXT_ACTIVE_FORM = fmid
@@ -81,7 +82,7 @@ class NPSAppManaged(apNPSApplication.NPSApp):
         self._THISFORM.editing = False
         self.setNextForm(fmid)
         self.switchFormNow()
-        
+
     def switchFormNow(self):
         self._THISFORM.editing = False
         try:
@@ -97,29 +98,26 @@ class NPSAppManaged(apNPSApplication.NPSApp):
     def removeLastFormFromHistory(self):
         self._FORM_VISIT_LIST.pop()
         self._FORM_VISIT_LIST.pop()
-            
+
     def switchFormPrevious(self, backup=STARTING_FORM):
         self.setNextFormPrevious()
         self.switchFormNow()
-        
+
     def setNextFormPrevious(self, backup=STARTING_FORM):
         try:
             if self._THISFORM.FORM_NAME == self._FORM_VISIT_LIST[-1]:
-                self._FORM_VISIT_LIST.pop() # Remove the current form. if it is at the end of the list
+                self._FORM_VISIT_LIST.pop()  # Remove the current form. if it is at the end of the list
             if self._THISFORM.FORM_NAME == self.NEXT_ACTIVE_FORM:
-                #take no action if it looks as if someone has already set the next form.
-                self.setNextForm(self._FORM_VISIT_LIST.pop()) # Switch to the previous form if one exists
+                # take no action if it looks as if someone has already set the next form.
+                self.setNextForm(self._FORM_VISIT_LIST.pop())  # Switch to the previous form if one exists
         except IndexError:
             self.setNextForm(backup)
-            
+
     def getHistory(self):
         return self._FORM_VISIT_LIST
-        
-    
+
     def resetHistory(self):
         self._FORM_VISIT_LIST = []
-            
-
 
     def main(self):
         """
@@ -144,15 +142,15 @@ class NPSAppManaged(apNPSApplication.NPSApp):
         
         Note that NEXT_ACTIVE_FORM is a string that is the name of the form that was specified when .addForm or .registerForm was called.
         """
-        
+
         self.onStart()
         while self.NEXT_ACTIVE_FORM != "" and self.NEXT_ACTIVE_FORM != None:
             self._LAST_NEXT_ACTIVE_FORM = self._Forms[self.NEXT_ACTIVE_FORM]
             self.LAST_ACTIVE_FORM_NAME = self.NEXT_ACTIVE_FORM
             try:
                 Fm, a, k = self._Forms[self.NEXT_ACTIVE_FORM]
-                self._THISFORM = Fm( parentApp = self, *a, **k )
-            except TypeError:    
+                self._THISFORM = Fm(parentApp=self, *a, **k)
+            except TypeError:
                 self._THISFORM = self._Forms[self.NEXT_ACTIVE_FORM]
             self._THISFORM.FORM_NAME = self.NEXT_ACTIVE_FORM
             self.ACTIVE_FORM_NAME = self.NEXT_ACTIVE_FORM
@@ -161,7 +159,7 @@ class NPSAppManaged(apNPSApplication.NPSApp):
                     self._FORM_VISIT_LIST.append(self.NEXT_ACTIVE_FORM)
             else:
                 self._FORM_VISIT_LIST.append(self.NEXT_ACTIVE_FORM)
-            #self._THISFORM._resize()
+            # self._THISFORM._resize()
             if hasattr(self._THISFORM, "activate"):
                 self._THISFORM._resize()
                 self._THISFORM.activate()
@@ -172,18 +170,16 @@ class NPSAppManaged(apNPSApplication.NPSApp):
                 self._THISFORM.edit()
                 if hasattr(self._THISFORM, "afterEditing"):
                     self._THISFORM.afterEditing()
-            
+
             self.onInMainLoop()
         self.onCleanExit()
-        
+
     def onInMainLoop(self):
         """Called between each screen while the application is running. Not called before the first screen. Override at will"""
-        
+
     def onStart(self):
         """Override this method to perform any initialisation."""
         pass
-                
+
     def onCleanExit(self):
         """Override this method to perform any cleanup when application is exiting without error."""
-
-
