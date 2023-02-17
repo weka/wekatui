@@ -255,7 +255,8 @@ object to be passed to the contained widget."""
         self._last_start_display_at = self.start_display_at
         self._last_cursor_line = self.cursor_line
         self._last_values = copy.copy(list(self.values))
-        self._last_value = copy.copy(list(self.value))
+        #self._last_value = copy.copy(list(self.value))
+        self._last_value = self.value   # copying the self.value as a list pukes is it's None
 
         # This will prevent the program crashing if the user has changed values, and the cursor 
         # is now on the bottom line.

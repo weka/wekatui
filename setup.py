@@ -3,7 +3,7 @@ from setuptools import setup
 
 setup(
 	name="wekatui",
-	version="0.1.3",
+	version="1.1.0",
 	description="A library for creating simple text-based data input screens",
 	author="Vince Fleming",
 	author_email="vince@weka.io",
@@ -13,8 +13,6 @@ setup(
 	classifiers= [
 	    'Development Status :: 5 - Production/Stable',
 	    'Programming Language :: Python :: 3',
-	    'Programming Language :: Python :: 2.6',
-	    'Programming Language :: Python :: 2.7',
 	    'Environment :: Console',
 	    'Operating System :: POSIX',
 	    'Environment :: Console :: Curses',

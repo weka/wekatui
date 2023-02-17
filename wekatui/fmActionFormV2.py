@@ -21,8 +21,8 @@ class ActionFormV2(fmForm.FormBaseNew):
     OK_BUTTON_TEXT = "OK"
     CANCEL_BUTTON_TEXT = "Cancel"
 
-    def __init__(self, *args, **keywords):
-        super(ActionFormV2, self).__init__(*args, **keywords)
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
         self._added_buttons = {}
         self.create_control_buttons()
 
