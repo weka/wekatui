@@ -255,8 +255,8 @@ object to be passed to the contained widget."""
         self._last_start_display_at = self.start_display_at
         self._last_cursor_line = self.cursor_line
         self._last_values = copy.copy(list(self.values))
-        #self._last_value = copy.copy(list(self.value))
-        self._last_value = self.value   # copying the self.value as a list pukes is it's None
+        # self._last_value = copy.copy(list(self.value))
+        self._last_value = self.value  # copying the self.value as a list pukes is it's None
 
         # This will prevent the program crashing if the user has changed values, and the cursor 
         # is now on the bottom line.
@@ -409,7 +409,7 @@ object to be passed to the contained widget."""
         self.cursor_line = rel_y // self._contained_widget_height + self.start_display_at
 
         # Toggle here if rel_x == 1? (ie: they clicked IN the checkbox)
-        if rel_x == 1 and hasattr(self,"h_select_toggle"):  # not sure if this should be done elsewhere
+        if rel_x == 1 and hasattr(self, "h_select_toggle"):  # not sure if this should be done elsewhere
             self.h_select_toggle(" ")
 
         self.display()
