@@ -1,0 +1,41 @@
+name: release
+
+on:
+  push:
+    branches: [master]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - run: pip install build
+      - id: plan
+        run: |
+          version="$(sed -n 's/^[[:space:]]*version="\(.*\)",$/\1/p' setup.py)"
+          test -n "$version"
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "v$version is already released"
+          else
+            echo "version=$version" >>"$GITHUB_OUTPUT"
+          fi
+      - if: steps.plan.outputs.version
+        run: python -m build
+      # PyPI is out of reach (its owner account left), so wekaconfig installs the wheel from here.
+      - if: steps.plan.outputs.version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          tag: v${{ steps.plan.outputs.version }}
+        run: gh release create "$tag" dist/* --target "$GITHUB_SHA" --title "$tag" --generate-notes
