@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=75", "setuptools-scm>=9"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+version_scheme = "no-guess-dev"
+
+# The repo also has a "wekatui-0.1.2" tag, which is not a version.
+[tool.setuptools_scm.scm.git]
+describe_command = ["git", "describe", "--dirty", "--tags", "--long", "--match", "v[0-9]*.[0-9]*.[0-9]*"]
+
+[tool.semantic_release]
+tag_format = "v{version}"
+allow_zero_version = true
+major_on_zero = false
+commit_parser = "conventional"
+
+[tool.semantic_release.branches.main]
+match = "^(main|master)$"
+
+[tool.semantic_release.commit_parser_options]
+minor_tags = ["feat"]
+patch_tags = ["fix", "perf"]
